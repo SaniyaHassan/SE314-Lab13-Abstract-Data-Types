@@ -25,8 +25,12 @@ public interface Graph<L> {
      * @param <L> type of vertex labels in the graph, must be immutable
      * @return a new empty weighted directed graph
      */
+    @SuppressWarnings("unchecked")
     public static <L> Graph<L> empty() {
-        throw new RuntimeException("not implemented");
+        // problems 1 and 2 only ask for graphs with String labels, so the two
+        // implementations are Graph<String> and the cast is needed here;
+        // making the implementations generic is problem 4 of the problem set
+        return (Graph<L>) new ConcreteEdgesGraph();
     }
     
     /**
